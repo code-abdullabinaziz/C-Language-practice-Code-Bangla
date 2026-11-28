@@ -62,3 +62,26 @@ int main()
 //statement
 
 int myNum = 100 + 50;
+
+
+
+
+#include <stdio.h>
+#include <stdbool.h>
+#include <string.h> 
+int main(){
+
+
+int firstNumber = 5;
+int secondNumber = -firstNumber; 
+
+printf("After negation: %d\n", secondNumber);
+
+
+int thirdNumber = -secondNumber;
+ 
+printf("Double negation %d\n", thirdNumber);
+
+return 0;
+} 
+
