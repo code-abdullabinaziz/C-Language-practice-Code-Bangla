@@ -40,13 +40,7 @@ int main() {
 
 
 
-#include <stdio.h>
-#include <string.h>
-int main()
-{
-  
-  return 0;
-}
+
 
 // operator
 + , -, *, /, %, ..................
@@ -85,3 +79,33 @@ printf("Double negation %d\n", thirdNumber);
 return 0;
 } 
 
+
+
+#include <stdio.h>
+int main(){
+  int mango_price = 40;
+  int apple_price = 20;
+
+  printf("%d\n", mango_price + apple_price);
+  printf("%d\n", mango_price - apple_price);
+  printf("%d\n", mango_price * apple_price);
+  printf("%d\n", mango_price / apple_price);
+  printf("%d\n", mango_price % apple_price);
+  return 0;
+}
+
+
+
+#include <stdio.h>
+int main() {
+    int mango_price = 40;
+    int apple_price = 20;
+
+    printf("Mango = %d, Apple = %d | Sum = %d\n", mango_price, apple_price, mango_price + apple_price);
+    printf("Mango = %d, Apple = %d | Difference = %d\n", mango_price, apple_price, mango_price - apple_price);
+    printf("Mango = %d, Apple = %d | Product = %d\n", mango_price, apple_price, mango_price * apple_price);
+    printf("Mango = %d, Apple = %d | Quotient = %d\n", mango_price, apple_price, mango_price / apple_price);
+    printf("Mango = %d, Apple = %d | Remainder = %d\n", mango_price, apple_price, mango_price % apple_price);
+
+    return 0;
+}
