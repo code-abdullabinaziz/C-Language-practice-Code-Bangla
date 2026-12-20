@@ -1046,6 +1046,70 @@ int main() {
 
 
 
+#include <stdio.h>
+#include <string.h>
+int main() {
+char full_name[50];
+char first_name[] = "Abdullah";
+char last_name [] = "Aziz";
+
+snprintf(full_name, sizeof(full_name), "My full-name is: %s %s", first_name, last_name);
+
+printf("%s\n", full_name);
+return 0;
+}
+
+
+char full_name[50]; — স্ট্যাক মেমোরিতে 50টি char ঘরের একটি ফাঁকা অ্যারে বরাদ্দ হয় (index 0 থেকে 49)।
+
+char first_name[] = "Abdullah"; — 8টি অক্ষর + '\0' = 9 বাইট জায়গা নেয়।
+
+char last_name[] = "Aziz"; — 4টি অক্ষর + '\0' = 5 বাইট জায়গা নেয়।
+
+snprintf(...) — ফরম্যাট করা স্ট্রিংটি full_name-এ লেখে:
+
+"My full-name is: " = 18 chars
+
+"Abdullah" = 8 chars
+
+" " = 1 char
+
+"Aziz" = 4 chars
+
+মোট দৃশ্যমান অক্ষর = 31টি (full_name[0..30]), আর full_name[31] = '\0'।
+
+printf("%s\n", full_name); — আউটপুট:
+
+My full-name is: Abdullah Aziz
+
+
+sizeof(full_name)-এর কাজ (পয়েন্ট আকারে)
+   
+snprintf(full_name, sizeof(full_name), "My full-name is: %s %s", first_name, last_name);
+
+মোট বাফার সীমা জানানো: sizeof(full_name) এখানে 50 মান দেয়,
+যা snprintf()-কে বলে দেয়—full_name-এ মোট 50 বাইটের বেশি লেখা যাবে না (শেষের '\0'-সহ)।
+
+Buffer overflow আটকানো: আউটপুট যদি 50 বাইটের বেশি হতো, তবু snprintf() মেমোরির সীমানা ছাড়িয়ে পাশের জায়গায় লিখত না; 
+বরং সর্বোচ্চ 49টি অক্ষর রেখে full_name[49] = '\0' বসিয়ে নিরাপদে থেমে যেত (truncation)।
+
+Compile-time হিসাব: full_name যেহেতু এই স্কোপে একটি char[50] অ্যারে (পয়েন্টার নয়), 
+তাই কম্পাইলার রানটাইমে লুপ না চালিয়ে কম্পাইল-টাইমেই এর মোট বাইট সাইজ (50) বসিয়ে দেয়।
+
+হার্ডকোডেড সংখ্যা এড়ানো: 50 না লিখে sizeof(full_name) লিখলে ভবিষ্যতে অ্যারের সাইজ বদলে char full_name[100]; 
+করলেও snprintf()-এর ভেতরের সংখ্যা বদলাতে ভুলে যাওয়ার ঝুঁকি থাকে না।
+
+Return value-এর সাথে সম্পর্ক: snprintf() সবসময় বলে দেয় যদি যথেষ্ট জায়গা থাকত 
+তাহলে কতগুলো অক্ষর লেখা হতো (\0 ছাড়া)। এই কোডে সেটি 31 (যা 50 - 1-এর কম, তাই কোনো অংশ কাটা পড়েনি)।
+
+   
+একটি গুরুত্বপূর্ণ সীমাবদ্ধতা (pointer trap): এই নিয়ম শুধু একই ফাংশনের ভেতরের 
+অ্যারেতে কাজ করে। full_name যদি কোনো ফাংশনে প্যারামিটার (char *buf) হিসেবে পাঠানো হয়,
+তখন sizeof(buf) অ্যারের সাইজ না দিয়ে পয়েন্টারের সাইজ (যেমন 8 বাইট) দেবে—তখন আলাদা size_t buf_size প্যারামিটার পাস করতে হয়।
+
+
+
+
 
 ডাটা ট্রাঙ্কেশন (Data Truncation) বা সুরক্ষা:
 
