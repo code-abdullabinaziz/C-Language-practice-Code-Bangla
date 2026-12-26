@@ -119,9 +119,9 @@ int main() {
     return 0;
 }
 
-১ (True): যখন আপনার তুলনাটি সঠিক হয়।
+১ (True): যখন তুলনাটি সঠিক হয়।
 
-০ (False): যখন আপনার তুলনাটি ভুল হয়।
+০ (False): যখন তুলনাটি ভুল হয়।
 
 User Input Exampleঃ
 
@@ -201,3 +201,48 @@ int main() {
     printf("a != b : %d\n", a != b);
     return 0;
 }
+
+
+
+C Language-এ একই কাজ করতে গেলে একটি ছোট কিন্তু খুব গুরুত্বপূর্ণ নিয়ম মানতে হয়: 
+C-তে একটি মাত্র অক্ষর ('a') হলে char ব্যবহার করা লাগবে, আর পুরো শব্দ/স্ট্রিং ("a") হলে strcmp() ব্যবহার করতে হবে 
+
+
+উপায় ১: একক অক্ষর (char) তুলনা (সবচেয়ে সহজ)
+C-তে সিঙ্গেল কোটেশন 'a' ও 'b' হলো char (যার ভেতরে ASCII মান 97 ও 98 থাকে)। তাই এখানে সরাসরি > কাজ করে।
+
+#include <stdio.h>
+
+int main() {
+    char test = 'a';   // ASCII মান 97
+    char test2 = 'b';  // ASCII মান 98
+
+    int result = test > test2; // 97 > 98 -> 0 (False)
+
+    printf("%d\n", result); // আউটপুট: 0 (False)
+
+    return 0;
+}
+
+
+উপায় ২: স্ট্রিং ("a", "b") তুলনা (strcmp())
+ডাবল কোটেশন "a" ও "b" হলো স্ট্রিং (char[])। C-তে সরাসরি test > test2 লিখলে এটি অক্ষর 
+তুলনা না করে মেমরি অ্যাড্রেস তুলনা করে (যা ভুল)। তাই <string.h>-এর strcmp() ব্যবহার করতে হয়।
+
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char test[] = "a";
+    char test2[] = "b";
+
+    // strcmp(a, b) > 0 মানে a, b-এর চেয়ে বড়
+    int result = strcmp(test, test2) > 0; // -1 > 0 -> 0 (False)
+
+    printf("%d\n", result); // আউটপুট: 0 (False)
+
+    return 0;
+}
+
+নোট করার এক লাইন
+C-তে 'a' (char) তুলনা করতে সরাসরি > চলে; কিন্তু "a" (string) তুলনা করতে <string.h>-এর strcmp(test, test2) > 0 ব্যবহার করতে হয়।
